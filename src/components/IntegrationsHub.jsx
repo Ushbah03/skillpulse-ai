@@ -34,8 +34,8 @@ const IntegrationsHub = () => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [newHubData, setNewHubData] = useState({
     name: '',
-    category: 'HRIS System',
-    type: 'hris',
+    category: '',
+    type: 'lms',
     description: '',
     apiKey: '',
     endpointUrl: ''
@@ -646,61 +646,13 @@ const IntegrationsHub = () => {
                 </button>
               </div>
 
-              {/* 1-Click Free Integration Presets */}
-              <div className="mt-3.5 p-3 rounded-2xl bg-white/5 border border-white/10">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#11C6DE] mb-2">⚡ 1-Click Free Enterprise Presets:</p>
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setNewHubData({
-                      name: 'freeCodeCamp Open Developer LMS',
-                      category: 'Open-Source Technical LMS',
-                      type: 'lms',
-                      endpointUrl: 'https://www.freecodecamp.org/news/tag/courses/',
-                      apiKey: 'fcc_open_lms_alberuni_free_v1',
-                      description: '100% Free open-source full-stack engineering, AI, Python, and cloud video certification tracks.'
-                    })}
-                    className="px-2.5 py-1.5 rounded-xl bg-[#1988A3]/25 hover:bg-[#1988A3]/40 border border-[#11C6DE]/40 text-white text-[11px] font-bold transition cursor-pointer"
-                  >
-                    + freeCodeCamp Open LMS (Free)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNewHubData({
-                      name: 'MIT OpenCourseWare & Harvard CS50 LMS',
-                      category: 'Academic & Engineering Video LMS',
-                      type: 'lms',
-                      endpointUrl: 'https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/',
-                      apiKey: 'mit_cs50_ocw_free_2026',
-                      description: '100% Free MIT OpenCourseWare and Harvard CS50 university video lectures on AI and software architecture.'
-                    })}
-                    className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold transition cursor-pointer"
-                  >
-                    + MIT OpenCourseWare LMS
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNewHubData({
-                      name: 'Workday Enterprise HRIS',
-                      category: 'HRIS & Workforce Directory',
-                      type: 'hris',
-                      endpointUrl: 'https://randomuser.me/api/?results=10&nat=us,gb,ca',
-                      apiKey: 'wd_live_hris_directory_99482a',
-                      description: 'Automated workforce directory, employee profiles, and department hierarchy synchronization.'
-                    })}
-                    className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold transition cursor-pointer"
-                  >
-                    + Workday HRIS Directory
-                  </button>
-                </div>
-              </div>
-
-              <form onSubmit={handleAddHubSubmit} className="mt-4 space-y-4">
+              <form onSubmit={handleAddHubSubmit} autoComplete="off" className="mt-4 space-y-4">
                 <div>
                   <label className="block text-xs font-bold uppercase text-[#8A9CB7] mb-1">Hub Name</label>
                   <input
                     type="text"
                     required
+                    autoComplete="off"
                     value={newHubData.name}
                     onChange={(e) => setNewHubData({ ...newHubData, name: e.target.value })}
                     placeholder="e.g. freeCodeCamp Open Developer LMS"
@@ -714,6 +666,7 @@ const IntegrationsHub = () => {
                     <input
                       type="text"
                       required
+                      autoComplete="off"
                       value={newHubData.category}
                       onChange={(e) => setNewHubData({ ...newHubData, category: e.target.value })}
                       placeholder="e.g. LMS Catalog"
@@ -738,10 +691,12 @@ const IntegrationsHub = () => {
                 <div>
                   <label className="block text-xs font-bold uppercase text-[#8A9CB7] mb-1">Endpoint / Playlist / Channel URL (Optional)</label>
                   <input
-                    type="text"
+                    type="url"
+                    name="hub_endpoint_url"
+                    autoComplete="off"
                     value={newHubData.endpointUrl}
                     onChange={(e) => setNewHubData({ ...newHubData, endpointUrl: e.target.value })}
-                    placeholder="e.g. https://www.youtube.com/playlist?list=..."
+                    placeholder="e.g. https://www.freecodecamp.org/news/tag/courses/"
                     className="w-full px-3.5 py-2.5 bg-white/10 border border-white/15 rounded-xl text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#11C6DE]"
                   />
                 </div>
@@ -750,6 +705,8 @@ const IntegrationsHub = () => {
                   <label className="block text-xs font-bold uppercase text-[#8A9CB7] mb-1">API Key / Token (Optional)</label>
                   <input
                     type="password"
+                    name="hub_api_token"
+                    autoComplete="new-password"
                     value={newHubData.apiKey}
                     onChange={(e) => setNewHubData({ ...newHubData, apiKey: e.target.value })}
                     placeholder="Paste integration API key or OAuth token"
