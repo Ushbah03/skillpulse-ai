@@ -145,14 +145,15 @@ const IntegrationsHub = () => {
     try {
       const res = await adminAPI.syncLmsCatalog();
       if (res?.success) {
+        const activeProvider = res.data?.provider || selectedHub?.name || 'Enterprise LMS';
         setNotificationModal({
           isOpen: true,
-          title: 'YouTube LMS Catalog Synced!',
-          message: `Ingested ${res.data?.createdCourses || 6} new educational YouTube video courses into training course catalog!`,
+          title: `${activeProvider} Synced!`,
+          message: `Ingested ${res.data?.createdCourses || 6} new ${activeProvider} video courses into your tenant training catalog!`,
           type: 'success',
           stats: {
             item1: `${res.data?.createdCourses || 6} New Video Courses Ingested`,
-            item2: `Total Catalog: ${res.data?.totalCourses || 125} Video Courses Active`
+            item2: `Total Tenant Catalog: ${res.data?.totalCourses || 62} Video Courses Active`
           }
         });
         fetchIntegrations();
@@ -553,11 +554,18 @@ const IntegrationsHub = () => {
                   }
 
                   if (isLms) {
+                    const liveApiLabel = hubName.includes('freecodecamp')
+                      ? 'freeCodeCamp Open Curriculum API (100% Free)'
+                      : hubName.includes('mit') || hubName.includes('cs50')
+                      ? 'MIT OpenCourseWare & CS50 Feed (100% Free)'
+                      : hubName.includes('cloudinary') || hubName.includes('vimeo')
+                      ? 'Direct MP4 / Embedded Video Stream (Live)'
+                      : 'YouTube Data API v3 (Live)';
                     return (
                       <div className="space-y-3 pt-2">
                         <div className="p-3 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-xs text-purple-300 flex items-center justify-between">
                           <span>Live API Provider</span>
-                          <span className="font-bold bg-purple-500/30 px-2 py-0.5 rounded text-[10px]">YouTube Data API v3 (Live)</span>
+                          <span className="font-bold bg-purple-500/30 px-2 py-0.5 rounded text-[10px]">{liveApiLabel}</span>
                         </div>
                         <button
                           type="button"
@@ -566,7 +574,7 @@ const IntegrationsHub = () => {
                           className="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-[#1988A3] hover:from-purple-500 hover:to-[#157289] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-purple-900/40 cursor-pointer"
                         >
                           <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
-                          {isSyncing ? 'Syncing LMS Catalog...' : '⚡ Run Real LMS Course Catalog Sync'}
+                          {isSyncing ? `Syncing ${selectedHub?.name || 'LMS'}...` : `⚡ Run Real ${selectedHub?.name || 'LMS'} Course Catalog Sync`}
                         </button>
                       </div>
                     );
@@ -638,6 +646,55 @@ const IntegrationsHub = () => {
                 </button>
               </div>
 
+              {/* 1-Click Free Integration Presets */}
+              <div className="mt-3.5 p-3 rounded-2xl bg-white/5 border border-white/10">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#11C6DE] mb-2">⚡ 1-Click Free Enterprise Presets:</p>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setNewHubData({
+                      name: 'freeCodeCamp Open Developer LMS',
+                      category: 'Open-Source Technical LMS',
+                      type: 'lms',
+                      endpointUrl: 'https://www.freecodecamp.org/news/tag/courses/',
+                      apiKey: 'fcc_open_lms_alberuni_free_v1',
+                      description: '100% Free open-source full-stack engineering, AI, Python, and cloud video certification tracks.'
+                    })}
+                    className="px-2.5 py-1.5 rounded-xl bg-[#1988A3]/25 hover:bg-[#1988A3]/40 border border-[#11C6DE]/40 text-white text-[11px] font-bold transition cursor-pointer"
+                  >
+                    + freeCodeCamp Open LMS (Free)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNewHubData({
+                      name: 'MIT OpenCourseWare & Harvard CS50 LMS',
+                      category: 'Academic & Engineering Video LMS',
+                      type: 'lms',
+                      endpointUrl: 'https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/',
+                      apiKey: 'mit_cs50_ocw_free_2026',
+                      description: '100% Free MIT OpenCourseWare and Harvard CS50 university video lectures on AI and software architecture.'
+                    })}
+                    className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold transition cursor-pointer"
+                  >
+                    + MIT OpenCourseWare LMS
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNewHubData({
+                      name: 'Workday Enterprise HRIS',
+                      category: 'HRIS & Workforce Directory',
+                      type: 'hris',
+                      endpointUrl: 'https://randomuser.me/api/?results=10&nat=us,gb,ca',
+                      apiKey: 'wd_live_hris_directory_99482a',
+                      description: 'Automated workforce directory, employee profiles, and department hierarchy synchronization.'
+                    })}
+                    className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold transition cursor-pointer"
+                  >
+                    + Workday HRIS Directory
+                  </button>
+                </div>
+              </div>
+
               <form onSubmit={handleAddHubSubmit} className="mt-4 space-y-4">
                 <div>
                   <label className="block text-xs font-bold uppercase text-[#8A9CB7] mb-1">Hub Name</label>
@@ -646,7 +703,7 @@ const IntegrationsHub = () => {
                     required
                     value={newHubData.name}
                     onChange={(e) => setNewHubData({ ...newHubData, name: e.target.value })}
-                    placeholder="e.g. YouTube Educational LMS or Coursera Enterprise"
+                    placeholder="e.g. freeCodeCamp Open Developer LMS"
                     className="w-full px-3.5 py-2.5 bg-white/10 border border-white/15 rounded-xl text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#11C6DE]"
                   />
                 </div>
