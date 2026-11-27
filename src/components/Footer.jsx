@@ -136,15 +136,24 @@ export function Footer() {
 
             {/* Liquid Pill Newsletter Input */}
             <div className="w-full max-w-md pt-1">
-              <form onSubmit={handleSubscribe} className="relative">
-                <div className="p-1 sm:p-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white/95 shadow-[inset_0_2px_4px_rgba(27,49,84,0.06),0_8px_20px_rgba(23,35,62,0.06)] flex items-center transition-all focus-within:border-[#1988A3]/60 focus-within:ring-2 focus-within:ring-[#1988A3]/20">
+              <form
+                onSubmit={handleSubscribe}
+                toolname="subscribe_workforce_newsletter"
+                tooldescription="Subscribe a corporate work email address to weekly SkillPulse AI workforce intelligence telemetry and benchmarks"
+                aria-label="Newsletter subscription form"
+                className="relative"
+              >
+                <div className="p-1 sm:p-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white/95 shadow-[inset_0_2px_4px_rgba(27,49,84,0.06),0_8px_20px_rgba(23,35,62,0.06)] flex items-center transition-all focus-within:border-[#1988A3]/60 focus-within:ring-2 focus-within:ring-[#1988A3]/20">
                   <input
                     type="email"
+                    name="email"
+                    aria-label="Corporate work email address"
+                    toolparamdescription="Corporate work email address to subscribe to SkillPulse AI updates"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="work.email@company.com"
                     disabled={isSubscribed}
-                    className="flex-1 bg-transparent px-3.5 sm:px-4 py-2 text-sm sm:text-base text-[#17233E] placeholder:text-[#8A9CB7] focus:outline-none font-medium min-w-0"
+                    className="flex-1 bg-transparent px-3.5 sm:px-4 py-2 text-sm sm:text-base text-[#17233E] placeholder:text-[#243656]/70 focus:outline-none font-medium min-w-0"
                     required
                   />
                   <motion.button
@@ -169,8 +178,8 @@ export function Footer() {
                 </div>
               </form>
 
-              <p className="text-xs sm:text-sm font-medium text-[#8A9CB7] mt-2 px-3 flex items-center gap-1.5">
-                <ShieldCheck className="w-3 h-3 text-[#1988A3] shrink-0" />
+              <p className="text-xs sm:text-sm font-medium text-[#243656] mt-2 px-3 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#1988A3] shrink-0" />
                 <span>Zero spam. Unsubscribe anytime. SOC 2 Type II compliant.</span>
               </p>
 

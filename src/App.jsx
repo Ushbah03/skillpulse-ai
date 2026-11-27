@@ -1,86 +1,86 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import ForgotPasswordScreen from './components/ForgotPasswordScreen';
 import SkillPulseLanding from './components/SkillPulseLanding';
-import FeaturePage from './components/FeaturePage';
-import PricingPage from './components/PricingPage'; 
-import AboutPage from './components/AboutPage'; 
-import FAQPage from './components/FAQPage'; 
-import ContactPage from './components/ContactPage';
-import SignUp from './components/SignUp';
-import Login from './components/Login';
-import RoleSelection from './components/RoleSelection';
 import ProtectedRoute from './components/ProtectedRoute';
-import CheckoutPage from './components/CheckoutPage';
-import NotFoundPage from './components/NotFoundPage';
+
+// Lazy-loaded Visitor & Auth Routes
+const ForgotPasswordScreen = lazy(() => import('./components/ForgotPasswordScreen'));
+const FeaturePage = lazy(() => import('./components/FeaturePage'));
+const PricingPage = lazy(() => import('./components/PricingPage'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const FAQPage = lazy(() => import('./components/FAQPage'));
+const ContactPage = lazy(() => import('./components/ContactPage'));
+const SignUp = lazy(() => import('./components/SignUp'));
+const Login = lazy(() => import('./components/Login'));
+const RoleSelection = lazy(() => import('./components/RoleSelection'));
+const CheckoutPage = lazy(() => import('./components/CheckoutPage'));
+const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
 
 // Employee Dashboard Components
-import DashboardLayout from './components/Layout';
-import EmployeeDashboard from './components/EmployeeDashboard';
-import MySkillProfile from './components/MySkillProfile';
-import SkillAssessment from './components/SkillAssessment';
-import AssessmentResults from './components/AssessmentResults';
-import LearningRecommendations from './components/LearningRecommendations';
-import CourseDetails from './components/CourseDetails';
-import MyProgress from './components/MyProgress';
-import Certifications from './components/Certifications';
-import CareerPaths from './components/CareerPaths';
+const DashboardLayout = lazy(() => import('./components/Layout'));
+const EmployeeDashboard = lazy(() => import('./components/EmployeeDashboard'));
+const MySkillProfile = lazy(() => import('./components/MySkillProfile'));
+const SkillAssessment = lazy(() => import('./components/SkillAssessment'));
+const AssessmentResults = lazy(() => import('./components/AssessmentResults'));
+const LearningRecommendations = lazy(() => import('./components/LearningRecommendations'));
+const CourseDetails = lazy(() => import('./components/CourseDetails'));
+const MyProgress = lazy(() => import('./components/MyProgress'));
+const Certifications = lazy(() => import('./components/Certifications'));
+const CareerPaths = lazy(() => import('./components/CareerPaths'));
 
 // TEAM LEADER COMPONENTS
-import TeamLeaderDashboard from './components/TeamLeaderDashboard';
-import TeamLeaderSkillOverview from './components/TeamSkillOverview';
-import TeamMemberProfile from './components/TeamMemberProfile';
-import AssignLearning from './components/AssignLearning';
-import TeamFormation from './components/TeamFormation';
-import PerformanceMonitor from './components/PerformanceMonitor';
-import TeamReadinessScore from './components/TeamReadinessScore';
-import TeamLeaderSkillGapAnalysis from './components/SkillGapAnalysis';
-import TeamTrainingRequests from './components/TeamTrainingRequests';
-import TeamReports from './components/TeamReports';
+const TeamLeaderDashboard = lazy(() => import('./components/TeamLeaderDashboard'));
+const TeamLeaderSkillOverview = lazy(() => import('./components/TeamSkillOverview'));
+const TeamMemberProfile = lazy(() => import('./components/TeamMemberProfile'));
+const AssignLearning = lazy(() => import('./components/AssignLearning'));
+const TeamFormation = lazy(() => import('./components/TeamFormation'));
+const PerformanceMonitor = lazy(() => import('./components/PerformanceMonitor'));
+const TeamReadinessScore = lazy(() => import('./components/TeamReadinessScore'));
+const TeamLeaderSkillGapAnalysis = lazy(() => import('./components/SkillGapAnalysis'));
+const TeamTrainingRequests = lazy(() => import('./components/TeamTrainingRequests'));
+const TeamReports = lazy(() => import('./components/TeamReports'));
 
 // HR COMPONENTS
-import HRDashboard from './components/HRDashboard';
-import OrganizationSkillAnalytics from './components/OrganizationSkillAnalytics';
-import WorkforcePlanning from './components/WorkforcePlanning';
-import ComplianceManagement from './components/ComplianceManagement';
-import SuccessionPipeline from './components/SuccessionPipeline';
-import SkillGapReports from './components/SkillGapReports';
-import TrainingProgramManagement from './components/TrainingProgramManagement';
-import EmployeePerformance from './components/EmployeePerformance';
-import DepartmentComparison from './components/DepartmentComparison';
-import HRInsightsForecasting from './components/HRInsightsForecasting';
+const HRDashboard = lazy(() => import('./components/HRDashboard'));
+const OrganizationSkillAnalytics = lazy(() => import('./components/OrganizationSkillAnalytics'));
+const WorkforcePlanning = lazy(() => import('./components/WorkforcePlanning'));
+const ComplianceManagement = lazy(() => import('./components/ComplianceManagement'));
+const SuccessionPipeline = lazy(() => import('./components/SuccessionPipeline'));
+const SkillGapReports = lazy(() => import('./components/SkillGapReports'));
+const TrainingProgramManagement = lazy(() => import('./components/TrainingProgramManagement'));
+const EmployeePerformance = lazy(() => import('./components/EmployeePerformance'));
+const DepartmentComparison = lazy(() => import('./components/DepartmentComparison'));
+const HRInsightsForecasting = lazy(() => import('./components/HRInsightsForecasting'));
 
 // SUPERADMIN COMPONENTS
-import SuperAdminDashboard from './components/SuperAdminDashboard';
-import TenantManagement from './components/TenantManagement'; // <-- ADD THIS IMPORT
-import UserManagement from './components/UserManagement'; // <-- ADD THIS IMPORT
-import RoleManagement from './components/RoleManagement';
-
-
-
-import SuperAdminUsersDashboard from './components/SuperAdminUsersDashboard';
-import SkillTaxonomyManagement from './components/SkillTaxonomyManagement';
-import AIModelConfiguration from './components/AIModelConfiguration';
-import SystemParameters from './components/SystemParameters';
-import SecuritySettings from './components/SecuritySettings';
-import AuditLogsPage from './components/AuditTrailLogs';
-// Super Admin Management Components
+const SuperAdminDashboard = lazy(() => import('./components/SuperAdminDashboard'));
+const TenantManagement = lazy(() => import('./components/TenantManagement'));
+const UserManagement = lazy(() => import('./components/UserManagement'));
+const RoleManagement = lazy(() => import('./components/RoleManagement'));
+const SuperAdminUsersDashboard = lazy(() => import('./components/SuperAdminUsersDashboard'));
+const SkillTaxonomyManagement = lazy(() => import('./components/SkillTaxonomyManagement'));
+const AIModelConfiguration = lazy(() => import('./components/AIModelConfiguration'));
+const SystemParameters = lazy(() => import('./components/SystemParameters'));
+const SecuritySettings = lazy(() => import('./components/SecuritySettings'));
+const AuditLogsPage = lazy(() => import('./components/AuditTrailLogs'));
 
 // COMPANY ADMIN COMPONENTS
-import CompanyAdminDashboard from './components/CompanyAdminDashboard';
-import UserRoleGovernance from './components/UserRoleGovernance';
-import CompanySkillTaxonomy from './components/CompanySkillTaxonomy';
-import IntegrationsHub from './components/IntegrationsHub';
-import SecurityAccessPolicies from './components/SecurityAccessPolicies';
-import OrgSettingsAuditLogs from './components/OrgSettingsAuditLogs';
-import GlobalIntegrations from './components/GlobalIntegrations';
-import BillingAndSubscriptions from './components/BillingAndSubscriptions';
-import SystemHealthLogs from './components/SystemHealthLogs';
-import AuditTrailLogs from './components/AuditTrailLogs';
+const CompanyAdminDashboard = lazy(() => import('./components/CompanyAdminDashboard'));
+const UserRoleGovernance = lazy(() => import('./components/UserRoleGovernance'));
+const CompanySkillTaxonomy = lazy(() => import('./components/CompanySkillTaxonomy'));
+const IntegrationsHub = lazy(() => import('./components/IntegrationsHub'));
+const SecurityAccessPolicies = lazy(() => import('./components/SecurityAccessPolicies'));
+const OrgSettingsAuditLogs = lazy(() => import('./components/OrgSettingsAuditLogs'));
+const GlobalIntegrations = lazy(() => import('./components/GlobalIntegrations'));
+const BillingAndSubscriptions = lazy(() => import('./components/BillingAndSubscriptions'));
+const SystemHealthLogs = lazy(() => import('./components/SystemHealthLogs'));
+const AuditTrailLogs = lazy(() => import('./components/AuditTrailLogs'));
 
+const WorkspaceSuspended = lazy(() => import('./components/WorkspaceSuspended'));
+const AccountSuspended = lazy(() => import('./components/AccountSuspended'));
 
 function LayoutWrapper({ children }) {
   const location = useLocation();
@@ -104,15 +104,14 @@ function LayoutWrapper({ children }) {
     <div className="flex flex-col min-h-screen">
       {!shouldExclude && <Navbar />}
       <main className="flex-grow">
-        {children}
+        <Suspense fallback={null}>
+          {children}
+        </Suspense>
       </main>
       {!shouldExclude && <Footer />}
     </div>
   );
 }
-
-import WorkspaceSuspended from './components/WorkspaceSuspended';
-import AccountSuspended from './components/AccountSuspended';
 
 function App() {
   return (

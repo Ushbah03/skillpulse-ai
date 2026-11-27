@@ -1,0 +1,25 @@
+# SkillPulse AI
+
+> SkillPulse AI is an enterprise-grade multi-tenant AI skill intelligence, workforce readiness analytics, and adaptive competency development SaaS platform built with React, Node.js, and PostgreSQL Row-Level Security (RLS).
+
+SkillPulse AI enables organizations, HR leaders, team leaders, and employees to evaluate technical and leadership competencies, detect critical skill gaps using generative AI taxonomy models, automate targeted course recommendations, and track real-time squad readiness and regulatory compliance.
+
+## Core Pages
+
+- [Home](https://skillpulse-ai.vercel.app/): Overview of the SkillPulse AI multi-tenant workforce skill intelligence platform, live readiness telemetry, and role-scoped capabilities.
+- [Features](https://skillpulse-ai.vercel.app/features): Deep dive into the AI Skill Assessment Engine, real-time capability matrix, gap resolution workflows, and multi-tenant data isolation.
+- [Pricing](https://skillpulse-ai.vercel.app/pricing): Transparent annual workspace subscription tiers including Starter (30 seats), Professional (250 seats), and Enterprise AI (1,000 seats).
+- [About](https://skillpulse-ai.vercel.app/about): Mission, system architecture, security governance, and engineering principles behind SkillPulse AI.
+- [FAQ](https://skillpulse-ai.vercel.app/faq): Frequently asked questions covering platform onboarding, AI assessment scoring, data privacy, and billing.
+- [Contact](https://skillpulse-ai.vercel.app/contact): Request an enterprise demo, contact sales, or reach technical support.
+
+## Authentication & Onboarding
+
+- [Login](https://skillpulse-ai.vercel.app/login): Sign in to an existing tenant workspace using role-based access control (Employee, Team Leader, HR Manager, Company Admin, Super Admin).
+- [Sign Up](https://skillpulse-ai.vercel.app/signup): Provision a new isolated multi-tenant organization workspace or join an existing company workspace.
+
+## Platform Capabilities
+
+- **AI Skill Gap Analysis**: Automated detection of critical skill deficiencies and single-point-of-failure (SPOF) risks across engineering and business squads.
+- **Workforce Readiness Scoring**: Multi-factor capability indexing combining objective skill assessments, verified proficiency ratings, and learning completion velocity.
+- **Multi-Tenant Security**: PostgreSQL v16 Row-Level Security (RLS) tenant isolation, JWT RBAC governance, and comprehensive audit trail logging.

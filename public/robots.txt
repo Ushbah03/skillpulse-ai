@@ -1,6 +1,7 @@
 # SkillPulse AI Robots Policy
 User-agent: *
 Allow: /
+Allow: /llms.txt
 Allow: /features
 Allow: /pricing
 Allow: /about

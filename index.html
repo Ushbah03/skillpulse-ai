@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="SkillPulse AI is an enterprise-grade AI-powered skill intelligence, workforce analytics, and adaptive competency development platform." />
     <meta name="keywords" content="skill intelligence, workforce analytics, AI competency, employee upskilling, HR technology, enterprise skill gap" />
-    <meta name="theme-color" content="#0B132B" />
+    <meta name="theme-color" content="#E9EAF7" />
     <link rel="canonical" href="https://skillpulse-ai.vercel.app/" />
+    <link rel="llms-txt" href="https://skillpulse-ai.vercel.app/llms.txt" />
     <meta name="google-site-verification" content="9dwQnXLAuiEhuwnQYCODMXo9uoNlUjN6Xv_Ad_SbKGc" />
 
     <!-- Open Graph / Facebook -->
@@ -25,11 +26,38 @@
     <meta name="twitter:description" content="AI-powered skill intelligence, workforce analytics, and adaptive competency development platform." />
     <meta name="twitter:image" content="https://skillpulse-ai.vercel.app/favicon.svg" />
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
     <title>SkillPulse AI • Enterprise Skill Intelligence Platform</title>
-    <!-- Immediate Authentication & BFCache Navigation Guard -->
+
+    <!-- Schema.org JSON-LD Structured Data for Search & Agentic Browsing -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "SkillPulse AI",
+            "url": "https://skillpulse-ai.vercel.app/",
+            "logo": "https://skillpulse-ai.vercel.app/favicon.svg",
+            "description": "Enterprise multi-tenant AI skill intelligence, workforce readiness analytics, and adaptive competency development platform."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "SkillPulse AI",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://skillpulse-ai.vercel.app/",
+            "offers": {
+              "@type": "AggregateOffer",
+              "lowPrice": "600",
+              "highPrice": "2500",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Immediate Authentication Guard & WebMCP Agent Tool Registration -->
     <script>
       (function () {
         function checkProtectedAuth() {
@@ -67,10 +95,55 @@
           } catch (e) {}
         }
 
-        // Run synchronously before DOM parsing continues
-        checkProtectedAuth();
+        // Register WebMCP Tools for Agentic Browsing
+        function registerWebMCPTools() {
+          try {
+            if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+              navigator.modelContext.registerTool({
+                name: 'navigate_platform_section',
+                description: 'Navigate to a primary public section of the SkillPulse AI platform (features, pricing, about, faq, contact, login, signup).',
+                inputSchema: {
+                  type: 'object',
+                  properties: {
+                    section: {
+                      type: 'string',
+                      enum: ['features', 'pricing', 'about', 'faq', 'contact', 'login', 'signup'],
+                      description: 'Target section route on SkillPulse AI.'
+                    }
+                  },
+                  required: ['section']
+                },
+                execute: async function (args) {
+                  var target = '/' + (args && args.section ? args.section : '');
+                  window.location.assign(target);
+                  return { content: [{ type: 'text', text: 'Navigated to ' + target }] };
+                }
+              });
 
-        // Catch browser Back/Forward navigation, bfcache restoration, and inter-tab storage changes
+              navigator.modelContext.registerTool({
+                name: 'subscribe_workforce_newsletter',
+                description: 'Subscribe a work email address to weekly SkillPulse AI workforce intelligence telemetry and benchmarks.',
+                inputSchema: {
+                  type: 'object',
+                  properties: {
+                    email: {
+                      type: 'string',
+                      description: 'Corporate work email address to subscribe.'
+                    }
+                  },
+                  required: ['email']
+                },
+                execute: async function (args) {
+                  return { content: [{ type: 'text', text: 'Subscribed ' + (args && args.email ? args.email : '') + ' to SkillPulse AI updates.' }] };
+                }
+              });
+            }
+          } catch (e) {}
+        }
+
+        checkProtectedAuth();
+        registerWebMCPTools();
+
         window.addEventListener('pageshow', checkProtectedAuth);
         window.addEventListener('popstate', checkProtectedAuth);
         window.addEventListener('storage', checkProtectedAuth);

@@ -231,7 +231,11 @@ const SkillPulseLanding = () => {
                   <img
                     src={dashboardImg}
                     alt="SkillPulse Dashboard Preview"
-                    className="rounded-lg sm:rounded-[1.2rem] w-full opacity-95 shadow-inner transition-transform duration-500 group-hover:scale-[1.01]"
+                    width="1200"
+                    height="750"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="rounded-lg sm:rounded-[1.2rem] w-full h-auto opacity-95 shadow-inner transition-transform duration-500 group-hover:scale-[1.01]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#17233E]/30 via-transparent to-transparent pointer-events-none" />
                 </div>
@@ -393,7 +397,7 @@ const SkillPulseLanding = () => {
                 <div className="w-9 h-9 sm:w-11 sm:h-11 bg-[#17233E] text-white rounded-full flex items-center justify-center text-sm sm:text-base font-extrabold mb-2.5 sm:mb-3.5 shadow-sm group-hover:bg-[#1988A3] transition-all">
                   {step.num}
                 </div>
-                <h4 className="font-bold sm:font-extrabold text-sm sm:text-base text-[#17233E] mb-1 group-hover:text-[#1988A3] transition-colors">{step.t}</h4>
+                <h3 className="font-bold sm:font-extrabold text-sm sm:text-base text-[#17233E] mb-1 group-hover:text-[#1988A3] transition-colors">{step.t}</h3>
                 <p className="text-[#243656] text-sm sm:text-base font-medium leading-tight sm:leading-relaxed">{step.d}</p>
               </div>
             ))}
@@ -490,9 +494,9 @@ const SkillPulseLanding = () => {
                   <div key={i} className="flex gap-2.5 sm:gap-3 group cursor-default">
                     <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 border-[#11C6DE] mt-1 flex-shrink-0 group-hover:bg-[#11C6DE] transition-colors"></div>
                     <div>
-                      <h4 className="font-bold sm:font-extrabold text-base sm:text-lg mb-0.5 text-white group-hover:text-[#11C6DE] transition-colors">
+                      <h3 className="font-bold sm:font-extrabold text-base sm:text-lg mb-0.5 text-white group-hover:text-[#11C6DE] transition-colors">
                         {item.t}
-                      </h4>
+                      </h3>
                       <p className="text-[#E9EAF7]/75 text-sm sm:text-base leading-relaxed font-medium">
                         {item.d}
                       </p>
