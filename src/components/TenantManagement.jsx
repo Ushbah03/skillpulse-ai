@@ -99,13 +99,13 @@ const TenantManagement = () => {
           rawPlan: t.plan,
           status: STATUS_MAP[t.status] || t.status,
           rawStatus: t.status,
-          seats: `${t.userCount || 0} / ${t.maxUsers || 100}`,
-          usedSeats: t.userCount || 0,
+          seats: `${t._count?.users ?? t.userCount ?? 0} / ${t.maxUsers || 100}`,
+          usedSeats: t._count?.users ?? t.userCount ?? 0,
           totalSeats: t.maxUsers || 100,
-          adminEmail: t.users?.[0]?.email || 'admin@tenant.com',
-          adminName: t.users?.[0]?.name || 'Primary Admin',
+          adminEmail: t.adminEmail || t.users?.[0]?.email || 'admin@tenant.com',
+          adminName: t.users?.[0]?.firstName ? `${t.users[0].firstName} ${t.users[0].lastName || ''}`.trim() : (t.users?.[0]?.name || 'Primary Admin'),
           authProvider: t.authMethod || 'STANDARD',
-          departmentsCount: t.departments?.length || 0,
+          departmentsCount: t._count?.departments ?? t.departments?.length ?? 0,
           createdAt: t.createdAt
         }));
         setTenants(mapped);
