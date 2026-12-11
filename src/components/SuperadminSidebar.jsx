@@ -65,7 +65,7 @@ const SuperadminSidebar = () => {
     <>
       {/* Mobile Top Navbar (Visible only on < lg screens) */}
       <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-gradient-to-r from-[#17233E]/95 via-[#1B3154]/95 to-[#121E33]/95 backdrop-blur-2xl border-b border-white/10 px-4 flex items-center justify-between z-50 select-none">
-        <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => navigate('/select-role')}>
+        <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shadow-sm">
             <svg className="w-4.5 h-4.5 text-[#11C6DE]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -120,11 +120,7 @@ const SuperadminSidebar = () => {
         
         {/* Logo Header */}
         <div className="p-5 border-b border-white/10">
-          <motion.div
-            whileTap={{ scale: 0.98 }}
-            className="flex items-center justify-between cursor-pointer group"
-            onClick={() => navigate('/select-role')}
-          >
+          <div className="flex items-center justify-between group">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-md group-hover:border-[#1988A3]/60 transition-all">
                 <svg className="w-5 h-5 text-[#11C6DE]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
@@ -147,7 +143,7 @@ const SuperadminSidebar = () => {
             >
               <X className="w-5 h-5" />
             </button>
-          </motion.div>
+          </div>
         </div>
 
         {/* Navigation Sections */}
