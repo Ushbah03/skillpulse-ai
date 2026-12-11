@@ -367,10 +367,10 @@ const CompanyAdminDashboard = () => {
                 {deptSkillCompletion.length > 0 ? (
                   <div className="h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={deptSkillCompletion} layout="vertical" margin={{ top: 0, right: 10, left: 10, bottom: 0 }}>
+                      <BarChart data={deptSkillCompletion} layout="vertical" margin={{ top: 0, right: 12, left: 4, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(27,49,84,0.08)" horizontal={false} />
                         <XAxis type="number" stroke="#8A9CB7" fontSize={10} domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
-                        <YAxis dataKey="dept" type="category" stroke="#17233E" fontSize={11} width={85} tickLine={false} />
+                        <YAxis dataKey="dept" type="category" stroke="#17233E" fontSize={10} width={115} interval={0} tickLine={false} />
                         <Tooltip
                           formatter={(val, name, props) => [
                             `${val}%`,
